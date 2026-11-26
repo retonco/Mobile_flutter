@@ -19,6 +19,18 @@ class _PrincipalState extends State<Principal> {
   int indiceAtual = 0;
 
   @override
+  void initState() {
+    super.initState();
+    controle.carregarReceitas();
+  }
+
+  @override
+  void dispose() {
+    controle.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: IndexedStack(

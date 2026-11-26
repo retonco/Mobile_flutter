@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'models/receita.dart';
 import 'controle_receitas.dart';
 
@@ -59,7 +60,8 @@ class DetalhesReceitaPage extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.network(
+                child: receita.imagem.isNotEmpty
+                    ? Image.network(
                   receita.imagem,
                   width: double.infinity,
                   height: 220,
@@ -69,13 +71,28 @@ class DetalhesReceitaPage extends StatelessWidget {
                       height: 220,
                       color: const Color(0xFFE7DDC9),
                       child: const Center(
-                        child: Icon(Icons.restaurant, size: 50),
+                        child: Icon(
+                          Icons.restaurant,
+                          size: 50,
+                        ),
                       ),
                     );
                   },
+                )
+                    : Container(
+                  height: 220,
+                  color: const Color(0xFFE7DDC9),
+                  child: const Center(
+                    child: Icon(
+                      Icons.restaurant,
+                      size: 50,
+                    ),
+                  ),
                 ),
               ),
+
               const SizedBox(height: 20),
+
               Text(
                 receita.nome,
                 style: GoogleFonts.poppins(
@@ -84,7 +101,9 @@ class DetalhesReceitaPage extends StatelessWidget {
                   color: azul,
                 ),
               ),
+
               const SizedBox(height: 10),
+
               Text.rich(
                 TextSpan(
                   style: GoogleFonts.poppins(color: azul),
@@ -136,7 +155,9 @@ class DetalhesReceitaPage extends StatelessWidget {
                   ],
                 ),
               ),
+
               const SizedBox(height: 24),
+
               Text(
                 'Ingredientes',
                 style: GoogleFonts.poppins(
@@ -145,17 +166,27 @@ class DetalhesReceitaPage extends StatelessWidget {
                   color: azul,
                 ),
               ),
+
               const SizedBox(height: 8),
-              ...receita.ingredientes.map(
-                    (ingrediente) => Padding(
-                  padding: const EdgeInsets.only(bottom: 6),
-                  child: Text(
-                    '• $ingrediente',
-                    style: GoogleFonts.poppins(color: azul),
+
+              if (receita.ingredientes.isEmpty)
+                Text(
+                  'Ingredientes não disponíveis.',
+                  style: GoogleFonts.poppins(color: azul),
+                )
+              else
+                ...receita.ingredientes.map(
+                      (ingrediente) => Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Text(
+                      '• $ingrediente',
+                      style: GoogleFonts.poppins(color: azul),
+                    ),
                   ),
                 ),
-              ),
+
               const SizedBox(height: 24),
+
               Text(
                 'Modo de preparo',
                 style: GoogleFonts.poppins(
@@ -164,16 +195,24 @@ class DetalhesReceitaPage extends StatelessWidget {
                   color: azul,
                 ),
               ),
+
               const SizedBox(height: 8),
-              ...receita.instrucoes.asMap().entries.map(
-                    (item) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(
-                    '${item.key + 1}. ${item.value}',
-                    style: GoogleFonts.poppins(color: azul),
+
+              if (receita.instrucoes.isEmpty)
+                Text(
+                  'Instruções não disponíveis.',
+                  style: GoogleFonts.poppins(color: azul),
+                )
+              else
+                ...receita.instrucoes.asMap().entries.map(
+                      (item) => Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      '${item.key + 1}. ${item.value}',
+                      style: GoogleFonts.poppins(color: azul),
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),

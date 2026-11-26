@@ -1,12 +1,35 @@
 
 import 'package:flutter/material.dart';
 import 'models/receita.dart';
-import 'models/receitas_exemplo.dart';
+import 'services/receita_service.dart';
 
 class ControleReceitas extends ChangeNotifier {
-  final List<Receita> receitas = receitasExemplo;
+  final ReceitaService _servico = ReceitaService();
 
+  List<Receita> receitas = [];
   final Set<int> _favoritos = {};
+
+  bool carregando = false;
+  bool carregada = false;
+  String? erro;
+
+  Future<void> carregarReceitas() async {
+    if (carregando || carregada) return;
+
+    carregando = true;
+    erro = null;
+    notifyListeners();
+
+    try {
+      receitas = await _servico.buscarReceitas();
+      carregada = true;
+    } catch (e) {
+      erro = 'Não foi possível carregar as receitas.';
+    } finally {
+      carregando = false;
+      notifyListeners();
+    }
+  }
 
   List<Receita> get favoritos {
     return receitas

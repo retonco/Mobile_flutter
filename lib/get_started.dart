@@ -152,7 +152,7 @@ class EstrelasPainter extends CustomPainter {
       final raio = estrela[2];
 
       final paint = Paint()
-        ..color = dourado.withOpacity(0.85);
+        ..color = dourado.withValues(alpha: 0.85);
 
       // Brilho central
       canvas.drawCircle(
