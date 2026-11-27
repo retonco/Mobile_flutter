@@ -100,27 +100,21 @@ Para executar o projeto, é necessário ter instalado:
 
 1.  Clone este repositório:
 
-    ``` bash
-    git clone https://github.com/retonco/Mobile_flutter.git
-    ```
+``` bash
+git clone https://github.com/retonco/Mobile_flutter.git
+   ```
 
-2.  Acesse a pasta do projeto:
+2. Instale as dependências:
 
-    ``` bash
-    cd be_our_guest
-    ```
+``` bash
+flutter pub get
+   ```
 
-3.  Instale as dependências:
+3. Execute o aplicativo:
 
-    ``` bash
-    flutter pub get
-    ```
-
-4.  Execute o aplicativo:
-
-    ``` bash
-    flutter run
-    ```
+``` bash
+flutter run
+   ```
 
 Para executar diretamente no Chrome:
 
